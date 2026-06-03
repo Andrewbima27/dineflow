@@ -114,19 +114,26 @@
 
                             <div class="flex gap-3">
 
-                                <a href="#"
-                                   class="px-4 py-2 rounded-xl bg-blue-100 text-blue-700 hover:bg-blue-200 transition">
+                                <a href="{{ route('products.edit', $product) }}"
+                                class="px-4 py-2 bg-yellow-500 text-white rounded-xl">
 
                                     Edit
 
                                 </a>
 
-                                <button
-                                    class="px-4 py-2 rounded-xl bg-red-100 text-red-700 hover:bg-red-200 transition">
+                                <form action="{{ route('products.destroy', $product) }}"
+                                    method="POST">
 
-                                    Delete
+                                    @csrf
+                                    @method('DELETE')
 
-                                </button>
+                                    <button class="px-4 py-2 bg-red-500 text-white rounded-xl">
+
+                                        Delete
+
+                                    </button>
+
+                                </form>
 
                             </div>
 

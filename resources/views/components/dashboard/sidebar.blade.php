@@ -23,9 +23,9 @@
 
         </a>
 
-        <a href="#"
-           class="flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-slate-800 transition">
-
+        <a href="/dashboard/products"
+           class="flex items-center gap-3 px-4 py-3 rounded-2xl transition-all duration-300
+        {{ request()->is('dashboard/products*') ? 'bg-blue-500/20 text-blue-300 shadow-lg shadow-blue-500/10' : 'hover:bg-slate-800/80 text-slate-300 hover:text-white' }}">
            <i data-lucide="package" class="w-5 h-5"></i>
 
             Products

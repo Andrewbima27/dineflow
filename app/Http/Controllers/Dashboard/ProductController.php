@@ -3,66 +3,137 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Models\Category;
 use App\Models\Product;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        $products = Product::latest()->paginate(10);
+        $products = Product::with('category')
+            ->latest()
+            ->get();
 
         return view('dashboard.products.index', compact('products'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        $categories = Category::all();
+
+        return view('dashboard.products.create', compact('categories'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+
+            'name' => 'required|max:255',
+
+            'category_id' => 'required|exists:categories,id',
+
+            'description' => 'required',
+
+            'price' => 'required|numeric',
+
+            'stock' => 'required|integer',
+
+            'preparation_time' => 'required|integer',
+
+            'image' => 'required|url',
+        ]);
+
+        Product::create([
+
+            'seller_id' => auth()->id(),
+
+            'category_id' => $validated['category_id'],
+
+            'name' => $validated['name'],
+
+            'slug' => Str::slug($validated['name']),
+
+            'description' => $validated['description'],
+
+            'price' => $validated['price'],
+
+            'stock' => $validated['stock'],
+
+            'preparation_time' => $validated['preparation_time'],
+
+            'image' => $validated['image'],
+
+            'is_featured' => false,
+
+            'is_active' => true,
+        ]);
+
+        return redirect()
+            ->route('products.index')
+            ->with('success', 'Product created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function edit(Product $product)
     {
-        //
+        $categories = Category::all();
+
+        return view(
+            'dashboard.products.edit',
+            compact('product', 'categories')
+        );
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function update(Request $request, Product $product)
     {
-        //
+        $validated = $request->validate([
+
+            'name' => 'required|max:255',
+
+            'category_id' => 'required|exists:categories,id',
+
+            'description' => 'required',
+
+            'price' => 'required|numeric',
+
+            'stock' => 'required|integer',
+
+            'preparation_time' => 'required|integer',
+
+            'image' => 'required|url',
+        ]);
+
+        $product->update([
+
+            'category_id' => $validated['category_id'],
+
+            'name' => $validated['name'],
+
+            'slug' => Str::slug($validated['name']),
+
+            'description' => $validated['description'],
+
+            'price' => $validated['price'],
+
+            'stock' => $validated['stock'],
+
+            'preparation_time' => $validated['preparation_time'],
+
+            'image' => $validated['image'],
+        ]);
+
+        return redirect()
+            ->route('products.index')
+            ->with('success', 'Product updated successfully.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function destroy(Product $product)
     {
-        //
-    }
+        $product->delete();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return redirect()
+            ->route('products.index')
+            ->with('success', 'Product deleted successfully.');
     }
 }

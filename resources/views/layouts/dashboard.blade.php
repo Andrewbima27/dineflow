@@ -7,12 +7,12 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-gradient-to-br from-slate-100 via-white to-blue-50 relative overflow-hidden">
+<body class="bg-gradient-to-br from-slate-100 via-white to-blue-50 relative min-h-screen overflow-x-hidden">
 
-<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-400/20 blur-3xl rounded-full -z-10"></div>
+<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-400/20 blur-3xl rounded-full -z-10 pointer-events-none"></div>
 
-<div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-cyan-300/20 blur-3xl rounded-full -z-10"></div>
-    <div class="flex min-h-screen">
+<div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-cyan-300/20 blur-3xl rounded-full -z-10 pointer-events-none"></div>
+    <div class="flex min-h-screen relative z-10">
 
         {{-- Sidebar --}}
         <x-dashboard.sidebar />

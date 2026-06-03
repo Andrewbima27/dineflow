@@ -158,11 +158,19 @@
 
                             </span>
 
-                            <button class="px-5 py-3 rounded-2xl bg-blue-600 text-white hover:bg-blue-700 transition">
+                            <form action="{{ route('cart.add', $product) }}"
+                                method="POST">
 
-                                Order Now
+                                @csrf
 
-                            </button>
+                                <button type="submit"
+                                    class="px-5 py-3 rounded-2xl bg-blue-600 text-white hover:bg-blue-700 hover:scale-105 transition-all duration-300">
+
+                                    Add To Cart
+
+                                </button>
+
+                            </form>
 
                         </div>
 

@@ -59,4 +59,28 @@ class User extends Authenticatable
     {
         return $this->hasMany(Order::class);
     }
+    public function cart()
+    {
+        return $this->hasOne(Cart::class);
+    }
+
+    public function addresses()
+    {
+        return $this->hasMany(Address::class);
+    }
+
+    public function wishlist()
+    {
+        return $this->hasMany(Wishlist::class);
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    public function statistics()
+    {
+        return $this->hasOne(SellerStatistic::class, 'seller_id');
+    }
 }
