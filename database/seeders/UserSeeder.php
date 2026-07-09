@@ -10,12 +10,44 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        $user = User::create([
-            'name' => 'Demo Seller',
-            'email' => 'seller@dineflow.test',
+        // ADMIN
+        $admin = User::create([
+
+            'name' => 'Admin DineFlow',
+
+            'email' => 'admin@dineflow.com',
+
             'password' => Hash::make('password'),
         ]);
 
-        $user->assignRole('seller');
+        $admin->assignRole('admin');
+
+
+
+        // SELLER
+        $seller = User::create([
+
+            'name' => 'Seller DineFlow',
+
+            'email' => 'seller@dineflow.com',
+
+            'password' => Hash::make('password'),
+        ]);
+
+        $seller->assignRole('seller');
+
+
+
+        // BUYER
+        $buyer = User::create([
+
+            'name' => 'Buyer DineFlow',
+
+            'email' => 'buyer@dineflow.com',
+
+            'password' => Hash::make('password'),
+        ]);
+
+        $buyer->assignRole('buyer');
     }
 }

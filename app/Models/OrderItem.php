@@ -9,13 +9,12 @@ use App\Models\Product;
 class OrderItem extends Model
 {
     protected $fillable = [
+        "order_id",
+        "product_id",
 
-        'order_id',
-        'product_id',
-
-        'quantity',
-        'price',
-        'subtotal',
+        "quantity",
+        "price",
+        "subtotal",
     ];
 
     public function order()

@@ -7,12 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 class Review extends Model
 {
     protected $fillable = [
-
-        'user_id',
-        'product_id',
-
-        'rating',
-        'comment',
+        "user_id",
+        "product_id",
+        "rating",
+        "comment",
+        "images",
     ];
 
     public function user()
@@ -24,4 +23,8 @@ class Review extends Model
     {
         return $this->belongsTo(Product::class);
     }
+
+    protected $casts = [
+        "images" => "array",
+    ];
 }

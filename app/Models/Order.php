@@ -10,15 +10,21 @@ use App\Models\Payment;
 class Order extends Model
 {
     protected $fillable = [
+        "user_id",
 
-        'user_id',
-        'invoice_number',
+        "invoice_number",
 
-        'total_price',
+        "address",
 
-        'status',
+        "phone",
 
-        'notes',
+        "notes",
+
+        "total_price",
+
+        "shipping_method",
+
+        "status",
     ];
 
     public function user()

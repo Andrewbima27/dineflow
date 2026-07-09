@@ -11,19 +11,19 @@ class CategorySeeder extends Seeder
     public function run(): void
     {
         $categories = [
-            'Pizza',
-            'Burger',
-            'Sushi',
-            'Coffee',
-            'Dessert',
-            'Noodles',
+            "Japanese Food",
+            "Fast Food",
+            "Dessert",
+            "Coffee",
+            "Healthy Food",
+            "Drinks",
+            "Snack",
         ];
 
         foreach ($categories as $category) {
-
             Category::create([
-                'name' => $category,
-                'slug' => Str::slug($category),
+                "name" => $category,
+                "slug" => Str::slug($category),
             ]);
         }
     }

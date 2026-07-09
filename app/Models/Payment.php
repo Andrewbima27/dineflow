@@ -12,13 +12,12 @@ class Payment extends Model
         'order_id',
 
         'payment_method',
+
         'payment_proof',
 
         'amount',
 
         'status',
-
-        'paid_at',
     ];
 
     public function order()
