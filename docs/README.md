@@ -128,7 +128,7 @@ Main Tables
 Clone repository
 
 ```bash
-git clone https://github.com/your-username/dineflow.git
+git clone https://github.com/Andrewbima27/dineflow.git
 ```
 
 Go to project
